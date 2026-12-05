@@ -1,28 +1,19 @@
-# LeafDrop Reminders 2.0 — Android project
+# LeafDrop Reminders (Android)
 
-Nature-green Android reminder app with:
-- Daily water reminder window and adjustable interval
-- Water intake log in millilitres (ml)
-- Yearly birthday and one-time date reminders
-- Device ringtone picker
-- Notification and reboot receivers
+A native Android starter app for water reminders, annual birthdays, one-time dated reminders, and choosing a ringtone from the device.
 
-## Build an APK using only your phone (GitHub Actions)
-This project includes `.github/workflows/android-apk.yml` for cloud building.
+## Build and install
+1. Install **Android Studio** on a computer.
+2. Open this `LeafDropReminder` folder in Android Studio.
+3. Let Gradle sync; install Android SDK Platform 35 if prompted.
+4. Choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+5. Transfer `app/build/outputs/apk/debug/app-debug.apk` to your Android phone and open it to install. You may need to allow “Install unknown apps” for the app you use to open the APK.
 
-1. Sign in to GitHub in your phone browser and create a **public or private repository** named `LeafDropReminders`.
-2. Upload the contents of this folder to the repository, preserving the `.github/workflows/android-apk.yml` path. GitHub mobile web may require uploading files through the browser's desktop-site mode.
-3. Open the repository's **Actions** tab and select **Build LeafDrop Android APK**. If prompted, enable workflows and tap **Run workflow**.
-4. Wait for the workflow to finish successfully.
-5. Open the completed workflow run, find **Artifacts**, and download `LeafDrop-Reminders-APK`.
-6. Extract the downloaded artifact. It contains `app-debug.apk`. Tap it to install. Android may ask you to allow installation from that browser/file manager.
+## Important Android settings
+- Allow notifications when prompted.
+- On Android 12+, allow **Alarms & reminders** / exact alarm access if the phone asks.
+- Exempt the app from aggressive battery optimization if reminders are delayed by the phone manufacturer.
+- Ringtone selection uses the phone's built-in ringtone picker.
 
-## Device permissions
-Allow notifications. On Android 12 and newer, enable **Alarms & reminders** / exact alarm access if the system requests it. Some phone makers also require allowing background activity or disabling battery restrictions for reliable reminders.
-
-## Important limitations
-- This is a debug APK for personal testing, not a Play Store-signed release.
-- Android may delay alarms if exact-alarm permission is denied or battery restrictions are aggressive.
-- Birthday reminders are scheduled locally; keep the app installed and permit alarms/notifications.
-- Water intake total is a simple manual log; it is not a medical hydration target.
-- The source project is provided; this environment cannot run the Android cloud build or verify the resulting APK. GitHub Actions performs the build after you upload the project.
+## Notes
+This is a source project, not a signed Play Store release. The birthday/date entries are saved locally on the phone. Water reminders use a daily start/end window and a selectable interval. This starter version schedules yearly birthday alerts and one-time date alerts at 9:00 AM. Exact alarm access and notification behavior vary by Android version and device vendor.
